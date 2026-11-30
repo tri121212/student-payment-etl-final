@@ -1,0 +1,33 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Logs / local artifacts
+*.log
+*.tmp
+data/processed/
+reports/*.csv
+reports/*.json
+!reports/README.md
+
+# MySQL local volumes (if ever mapped)
+mysql_data/
