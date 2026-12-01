@@ -5,7 +5,7 @@
 | [`postgresql/01_schema.sql`](postgresql/01_schema.sql) | Đức Anh | DDL target PostgreSQL: staging, `dim_student`, `fact_payment`, reject/run log, FK, index |
 | [`postgresql/02_smoke_d1.sql`](postgresql/02_smoke_d1.sql) | Đức Anh | Kiểm thử D1 bằng dữ liệu giả lập và rollback khi kết thúc |
 | `mysql/02_seed_payments.sql` | Trí | Seed bảng nguồn `payments` (D2) |
-| `postgresql/03_verify.sql` | Đức Anh | Query kiểm chứng trùng khóa, orphan, counts, checksum |
+| [`postgresql/03_verify.sql`](postgresql/03_verify.sql) | Đức Anh | Đếm dòng đích, kiểm tra trùng khóa và thanh toán thiếu sinh viên, tính SHA-256 và đọc bộ đếm từng lượt ETL |
 
 ## Kiến trúc SQL
 
@@ -27,7 +27,7 @@ sql/
 - `student-payment-etl-mysql` — nguồn, mount `sql/mysql`.
 - `student-payment-etl-postgres` — đích, mount `sql/postgresql`.
 
-PostgreSQL tự chạy `01_schema.sql` và `02_smoke_d1.sql` khi volume còn trống.
+PostgreSQL tự chạy các file SQL trong `sql/postgresql` khi volume còn trống.
 Kiểm tra:
 
 ```bash
@@ -37,13 +37,25 @@ make psql
 
 ## Chạy thủ công
 
-Nếu volume đã tồn tại và cần apply lại schema:
+Nếu volume đã tồn tại nhưng database đích chưa có schema `chude02_etl`, chạy DDL một lần:
 
 ```bash
 docker compose exec -T postgres sh -c \
   'psql -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "$POSTGRES_DB"' \
   < sql/postgresql/01_schema.sql
 ```
+
+Chạy đối soát sau mỗi lần ETL:
+
+```bash
+docker compose exec -T postgres sh -c \
+  'psql -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "$POSTGRES_DB"' \
+  < sql/postgresql/03_verify.sql
+```
+
+Với PostgreSQL cài trực tiếp, dùng `psql -v ON_ERROR_STOP=1 -f sql/postgresql/03_verify.sql` cùng thông số kết nối của bạn.
+
+Lưu kết quả sau từng lần chạy để so sánh. SHA-256 phản ánh các trường nghiệp vụ của từng bảng đích tại thời điểm truy vấn. Sắp theo khóa và chuẩn hóa thời gian về UTC để phép so sánh độc lập với thứ tự ghi và múi giờ phiên kết nối. Bộ đếm mỗi lượt được đọc từ `etl_run_log`.
 
 Nạp mẫu MySQL:
 
