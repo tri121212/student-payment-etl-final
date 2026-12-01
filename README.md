@@ -1,8 +1,8 @@
 # Student Payment ETL
 
-ETL pipeline tích hợp **hồ sơ sinh viên (CSV)** và **thanh toán (MySQL)** thành một cơ sở dữ liệu tổng hợp, có kiểm tra chất lượng và chạy lại an toàn.
+ETL pipeline tích hợp **hồ sơ sinh viên (CSV)** và **thanh toán (MySQL)** thành một **PostgreSQL target** tổng hợp, có kiểm tra chất lượng và chạy lại an toàn.
 
-> **Trạng thái:** D1 — scaffold repo, Docker MySQL và tài liệu kickoff.
+> **Trạng thái:** D1 — scaffold, MySQL nguồn + PostgreSQL đích, schema target v1.
 > **Nhóm:** Trí · Đạo · Đức Anh
 > **Mục tiêu:** đồ án Nhập môn Tích hợp Hệ thống + portfolio cạnh tranh học bổng.
 
@@ -21,12 +21,12 @@ Pipeline sẽ:
 2. Chuẩn hóa `student_id`, ngày, email, tiền, trạng thái.
 3. Phát hiện và xử lý bản ghi sai/trùng.
 4. Ghi nhật ký bản ghi bị loại.
-5. Nạp vào `dim_student` và `fact_payment` theo cách **idempotent**.
+5. Nạp vào PostgreSQL `dim_student` và `fact_payment` theo cách **idempotent**.
 6. Chứng minh chạy lần 2 không tạo thêm bản ghi trùng.
 
 ---
 
-## 2. Kiến trúc dự kiến
+## 2. Kiến trúc
 
 ```text
 CSV sinh viên ─┐
@@ -35,10 +35,14 @@ MySQL payments ┘                                      │
                                                       ├─→ etl_reject_log
                                                       └─→ Load transaction
                                                              ↓
+                                              PostgreSQL target (chude02_etl)
                                               dim_student + fact_payment
                                                              ↓
                                               etl_run_log + đối soát
 ```
+
+**Nguồn:** MySQL `payments` + CSV.
+**Đích:** PostgreSQL schema `chude02_etl`.
 
 ---
 
@@ -52,14 +56,17 @@ cp .env.example .env
 
 Mở `.env` và đổi mật khẩu local nếu cần. **Không commit `.env`.**
 
-### Bước 2 — Dựng MySQL
+### Bước 2 — Dựng MySQL nguồn + PostgreSQL đích
 
 ```bash
 docker compose up -d
 docker compose ps
 ```
 
-Chờ đến khi container `student-payment-etl-mysql` có trạng thái `healthy`.
+Chờ đến khi cả hai container có trạng thái `healthy`:
+
+- `student-payment-etl-mysql`
+- `student-payment-etl-postgres` — PostgreSQL 16 target, host port `55432` để tránh trùng PostgreSQL local (CI kiểm tra thêm PostgreSQL 18).
 
 ### Bước 3 — Cài Python dependencies
 
@@ -70,13 +77,17 @@ python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 ```
 
-Kiểm tra kết nối MySQL:
+Kiểm tra kết nối:
 
 ```bash
+# MySQL nguồn
 docker compose exec mysql sh -c 'mysqladmin ping -h 127.0.0.1 -u"$MYSQL_USER" -p"$MYSQL_PASSWORD"'
+
+# PostgreSQL đích
+docker compose exec postgres sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -c "\dn"'
 ```
 
-> Nếu dùng `make`, có thể chạy nhanh: `make up`, `make ps`, `make logs`, `make down`.
+Hoặc dùng `make psql` để mở psql trong container đích.
 
 ---
 
@@ -87,10 +98,12 @@ docker compose exec mysql sh -c 'mysqladmin ping -h 127.0.0.1 -u"$MYSQL_USER" -p
 ├── data/raw/               # Dữ liệu mẫu; dữ liệu thật không commit
 ├── docs/                   # Contract, mapping, DQ rules, kickoff, board
 ├── reports/                # Evidence từng lần chạy (D5, D7)
-├── sql/                    # DDL target + seed source (Đức Anh/Trí)
+├── sql/
+│   ├── mysql/              # Seed nguồn MySQL
+│   └── postgresql/         # Schema + smoke test target PostgreSQL
 ├── src/etl/                # Package ETL Python
 ├── tests/                  # Unit/integration tests
-├── docker-compose.yml      # MySQL 8.4 local
+├── docker-compose.yml      # MySQL 8.4 nguồn + PostgreSQL 16 đích
 ├── Makefile                # Lệnh dev nhanh
 ├── requirements.txt
 └── README.md
@@ -101,12 +114,12 @@ docker compose exec mysql sh -c 'mysqladmin ping -h 127.0.0.1 -u"$MYSQL_USER" -p
 ## 5. Trạng thái D1
 
 - [x] Tạo repo, README, `.gitignore`, `.env.example`, `requirements.txt`
-- [x] `docker-compose.yml` MySQL 8.4 + healthcheck
-- [x] Cấu trúc thư mục `src/etl`, `sql`, `docs`, `tests`, `data/raw`
+- [x] `docker-compose.yml` MySQL 8.4 nguồn + PostgreSQL 16 đích + healthcheck
+- [x] Cấu trúc thư mục `src/etl`, `sql/mysql`, `sql/postgresql`, `docs`, `tests`, `data/raw`
 - [x] 5 dòng mẫu mỗi nguồn để smoke test
 - [x] Kickoff notes + interface contract + project board mirror
+- [x] Target schema v1 — Đức Anh, `sql/postgresql/01_schema.sql`
 - [ ] Data contract v1 — Đạo
-- [ ] Target schema v1 — Đức Anh
 - [ ] Xác nhận 3 người trong chat
 
 Chi tiết: [`docs/d1_kickoff.md`](docs/d1_kickoff.md)
@@ -121,10 +134,11 @@ Bằng chứng chạy D1: [`reports/d1_evidence.md`](reports/d1_evidence.md)
 | `student_id` | `SV` + 6 chữ số, regex `^SV\d{6}$` |
 | `dob` | ISO `YYYY-MM-DD`; ưu tiên parse `dd/mm/yyyy` |
 | `payment_id` | Trim + uppercase, giữ nguyên số |
-| `amount` | `DECIMAL(12,2)`, VND, > 0 |
+| `amount` | `NUMERIC(12,2)`, VND, > 0 |
 | `status` | `SUCCESS`, `PENDING`, `FAILED`, `CANCELLED` |
 | `method` | `BANK_TRANSFER`, `CASH`, `EWALLET`, `OTHER` |
 | Khóa target | `dim_student.student_id`, `fact_payment.payment_id` |
+| Target DB | PostgreSQL, schema `chude02_etl` |
 
 ---
 
@@ -140,10 +154,13 @@ Bằng chứng chạy D1: [`reports/d1_evidence.md`](reports/d1_evidence.md)
 ## 8. Lệnh hữu ích
 
 ```bash
-make config    # kiểm tra docker compose config
-make up        # dựng MySQL
-make ps        # trạng thái container
-make logs      # log MySQL
-make down      # dừng container (giữ volume)
-make reset     # xóa volume và dựng lại (cẩn thận: mất dữ liệu local)
+make config        # kiểm tra docker compose config
+make up            # dựng MySQL nguồn + PostgreSQL đích
+make ps            # trạng thái container
+make logs          # log cả hai
+make logs-mysql    # log MySQL
+make logs-postgres # log PostgreSQL
+make psql          # mở psql trong target
+make down          # dừng container (giữ volume)
+make reset         # xóa volume và dựng lại (cẩn thận: mất dữ liệu local)
 ```

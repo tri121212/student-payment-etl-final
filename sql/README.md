@@ -2,29 +2,55 @@
 
 | File | Owner | Mục đích |
 |---|---|---|
-| [`postgresql/01_schema.sql`](postgresql/01_schema.sql) | Đức Anh | DDL target: staging, `dim_student`, `fact_payment`, reject/run log, FK, index |
+| [`postgresql/01_schema.sql`](postgresql/01_schema.sql) | Đức Anh | DDL target PostgreSQL: staging, `dim_student`, `fact_payment`, reject/run log, FK, index |
 | [`postgresql/02_smoke_d1.sql`](postgresql/02_smoke_d1.sql) | Đức Anh | Kiểm thử D1 bằng dữ liệu giả lập và rollback khi kết thúc |
-| `02_seed_payments.sql` | Trí | Seed bảng nguồn `payments` (D2) |
-| `03_verify.sql` | Đức Anh | Query kiểm chứng trùng khóa, orphan, counts, checksum |
+| `mysql/02_seed_payments.sql` | Trí | Seed bảng nguồn `payments` (D2) |
+| `postgresql/03_verify.sql` | Đức Anh | Query kiểm chứng trùng khóa, orphan, counts, checksum |
 
-## Target PostgreSQL
+## Kiến trúc SQL
 
-Tạo một database thử trên PostgreSQL, rồi chạy từ thư mục gốc của repo. Thay `etl_user` và `chude02_test` bằng role và database của bạn.
+- **Nguồn:** MySQL — bảng `payments`.
+- **Đích:** PostgreSQL — schema `chude02_etl`.
 
-```sh
-psql -h localhost -U etl_user -d chude02_test -v ON_ERROR_STOP=1 -f sql/postgresql/01_schema.sql
-psql -h localhost -U etl_user -d chude02_test -v ON_ERROR_STOP=1 -f sql/postgresql/02_smoke_d1.sql
+Hai thư mục con tương ứng với hai hệ CSDL, để Docker init không lẫn file:
+
+```text
+sql/
+├── mysql/          # source seed, chạy trong MySQL
+└── postgresql/     # target schema + smoke test, chạy trong PostgreSQL
 ```
 
-DDL tạo schema `chude02_etl` một lần. Smoke test có thể chạy lại trên schema thử đã tạo. Hai file nằm trong thư mục con `postgresql/` để tách khỏi các file SQL khởi tạo MySQL ở cấp trên.
+## Docker Compose
 
-## Khởi tạo nguồn MySQL
+`docker compose up -d` dựng cả hai:
 
-MySQL chỉ chạy các file trong `/docker-entrypoint-initdb.d` **khi volume còn trống**.
-Khi volume đã tồn tại, có thể nạp mẫu MySQL thủ công:
+- `student-payment-etl-mysql` — nguồn, mount `sql/mysql`.
+- `student-payment-etl-postgres` — đích, mount `sql/postgresql`.
+
+PostgreSQL tự chạy `01_schema.sql` và `02_smoke_d1.sql` khi volume còn trống.
+Kiểm tra:
 
 ```bash
-docker compose exec -T mysql sh -c 'mysql -u"$MYSQL_USER" -p"$MYSQL_PASSWORD" "$MYSQL_DATABASE"' < data/raw/payments_sample.sql
+make ps
+make psql
+```
+
+## Chạy thủ công
+
+Nếu volume đã tồn tại và cần apply lại schema:
+
+```bash
+docker compose exec -T postgres sh -c \
+  'psql -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "$POSTGRES_DB"' \
+  < sql/postgresql/01_schema.sql
+```
+
+Nạp mẫu MySQL:
+
+```bash
+docker compose exec -T mysql sh -c \
+  'mysql -u"$MYSQL_USER" -p"$MYSQL_PASSWORD" "$MYSQL_DATABASE"' \
+  < data/raw/payments_sample.sql
 ```
 
 Không đặt file có PII hoặc mật khẩu trong thư mục này.

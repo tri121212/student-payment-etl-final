@@ -3,7 +3,7 @@
 > **Lịch gốc:** 27/11/2026
 > **Thực hiện:** 30/11/2026 (D1 muộn — cần nén D1–D2)
 > **Tham dự:** Trí, Đạo, Đức Anh
-> **Mục tiêu:** khóa scope, contract, interface; repo và MySQL chạy được.
+> **Mục tiêu:** khóa scope, contract, interface; repo, MySQL nguồn và PostgreSQL đích chạy được.
 
 ---
 
@@ -32,6 +32,7 @@
 | 8 | Ngưỡng quality gate | Reject > 30% thì dừng load | Chờ xác nhận |
 | 9 | Ai merge `main` | Trí | Chờ xác nhận |
 | 10 | Giờ standup | 20:30 hằng ngày | Chờ xác nhận |
+| 11 | CSDL đích | PostgreSQL, schema `chude02_etl`; MySQL chỉ là nguồn | **Đã chốt** |
 
 > Ghi chú: các quyết định trên lấy từ kế hoạch 10 ngày; cần chốt trong chat trước khi Đạo/Đức Anh code sâu.
 
@@ -71,10 +72,10 @@ load_payments(valid_df: pd.DataFrame, run_id: str) -> LoadMetrics
 
 | Thành viên | Việc | Output | Trạng thái |
 |---|---|---|---|
-| **Trí** | Repo, README, `.gitignore`, `.env.example`, `requirements.txt`, Docker MySQL, project board mirror, 5 dòng mẫu mỗi nguồn | Repo + Docker skeleton | **Đã xong** |
+| **Trí** | Repo, README, `.gitignore`, `.env.example`, `requirements.txt`, Docker MySQL nguồn + PostgreSQL đích, project board mirror, 5 dòng mẫu mỗi nguồn | Repo + Docker skeleton | **Đã xong** |
 | **Đạo** | Data contract v1, mapping v0, 15 rule DQ v0 | `docs/data_contract.md`, `docs/mapping.md`, `docs/dq_rules.md` | Chờ |
-| **Đức Anh** | Schema đích v1: dim, fact, staging, reject/run log; khóa, FK, update policy | `sql/01_schema.sql` | Chờ |
-| **Cả nhóm** | Xác nhận 10 quyết định mục 2 | Biên bản chat | Chờ |
+| **Đức Anh** | Schema đích v1 PostgreSQL: dim, fact, staging, reject/run log; khóa, FK, update policy | `sql/postgresql/01_schema.sql` | **Đã xong** |
+| **Cả nhóm** | Xác nhận 11 quyết định mục 2 | Biên bản chat | Chờ |
 
 ---
 
@@ -83,12 +84,13 @@ load_payments(valid_df: pd.DataFrame, run_id: str) -> LoadMetrics
 - [x] Repo có README 3 bước chạy.
 - [x] `docker compose config` hợp lệ.
 - [x] MySQL container chạy và healthy.
+- [x] PostgreSQL container chạy và healthy.
 - [x] Có 5 dòng mẫu mỗi nguồn.
 - [ ] Data contract v1 được Đạo hoàn thiện.
-- [ ] Schema v1 được Đức Anh hoàn thiện.
+- [x] Schema v1 PostgreSQL được Đức Anh hoàn thiện.
 - [ ] 3 người xác nhận quyết định mục 2.
 
-> Gate G1 chỉ đóng khi 3 mục cuối hoàn tất. Trí đã xong phần hạ tầng; Đạo và Đức Anh cần hoàn tất tài liệu/schema.
+> Gate G1 chỉ đóng khi 2 mục còn lại hoàn tất. Trí và Đức Anh đã xong phần hạ tầng/schema; Đạo cần hoàn tất data contract và cả nhóm xác nhận quyết định.
 
 ---
 
@@ -103,7 +105,7 @@ load_payments(valid_df: pd.DataFrame, run_id: str) -> LoadMetrics
 
 ## 7. Open questions
 
-1. Nguồn `payments` nằm ở database nào — cùng MySQL với target hay database riêng?
+1. Nguồn `payments` có cần tách database riêng trong MySQL không, hay dùng chung `integrated_db` cho demo?
 2. Có cần giữ lịch sử thay đổi sinh viên (SCD2) không, hay SCD1 là đủ?
 3. Có bắt buộc demo cloud thật không, hay chỉ so sánh kiến trúc?
 4. Thời lượng báo cáo/demo chính thức là bao nhiêu?
