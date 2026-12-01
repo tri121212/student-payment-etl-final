@@ -1,0 +1,155 @@
+name: CI
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    name: Lint (workflow + Python)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: actionlint (kiểm tra cú pháp workflow)
+        run: docker run --rm -v "$PWD:/repo" --workdir /repo rhysd/actionlint:latest -color
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Cài ruff
+        run: python -m pip install ruff
+      - name: ruff check
+        run: ruff check --output-format=github .
+      - name: ruff format --check
+        run: ruff format --check --diff .
+
+  test:
+    name: Test (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.12", "3.13", "3.14"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - name: Cài dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt pytest-cov
+      - name: Biên dịch toàn bộ mã Python
+        run: python -m compileall -q src tests
+      - name: Import package
+        env:
+          PYTHONPATH: src
+        run: python -c "import etl; print('etl', etl.__version__)"
+      - name: Đọc được mọi CSV mẫu (UTF-8)
+        run: |
+          python - <<'EOF'
+          import pathlib
+          import pandas as pd
+
+          files = sorted(pathlib.Path("data").rglob("*.csv"))
+          for f in files:
+              df = pd.read_csv(f, encoding="utf-8", dtype=str)
+              print(f"{f}: {len(df)} dòng, cột {list(df.columns)}")
+          print(f"OK: {len(files)} file CSV")
+          EOF
+      - name: pytest + coverage
+        env:
+          PYTHONPATH: src
+        run: |
+          set +e
+          python -m pytest -v --cov=src --cov-report=term-missing
+          code=$?
+          if [ "$code" -eq 5 ]; then
+            echo "::notice::Chưa có test nào được thu thập (pytest exit 5) — coi là đạt."
+            exit 0
+          fi
+          exit "$code"
+
+  secrets:
+    name: Quét secret (gitleaks)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: gitleaks toàn bộ lịch sử
+        run: docker run --rm -v "$PWD:/repo" ghcr.io/gitleaks/gitleaks:v8.21.2 detect --source /repo --redact -v
+
+  mysql:
+    name: Docker Compose + MySQL nguồn
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tạo .env từ .env.example
+        run: cp .env.example .env
+      - name: docker compose config
+        run: docker compose config --quiet
+      - name: Dựng MySQL (chạy luôn sql/*.sql khởi tạo) và chờ healthy
+        run: docker compose up -d --wait --wait-timeout 180
+      - name: Nạp payments mẫu và đếm
+        run: |
+          docker compose exec -T mysql sh -c 'mysql -u"$MYSQL_USER" -p"$MYSQL_PASSWORD" "$MYSQL_DATABASE"' < data/raw/payments_sample.sql
+          count=$(docker compose exec -T mysql sh -c 'mysql -N -s -u"$MYSQL_USER" -p"$MYSQL_PASSWORD" "$MYSQL_DATABASE" -e "SELECT COUNT(*) FROM payments"' 2>/dev/null | tr -d '[:space:]')
+          echo "payments_count=$count"
+          if [ -z "$count" ] || [ "$count" -le 0 ]; then
+            echo "::error::Bảng payments rỗng sau khi nạp"
+            exit 1
+          fi
+      - name: Log MySQL khi lỗi
+        if: failure()
+        run: docker compose logs mysql
+      - name: Dọn
+        if: always()
+        run: docker compose down -v
+
+  postgres:
+    name: PostgreSQL schema đích
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: etl_user
+          POSTGRES_PASSWORD: ci_only_password
+          POSTGRES_DB: chude02_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U etl_user -d chude02_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    env:
+      PGHOST: localhost
+      PGUSER: etl_user
+      PGPASSWORD: ci_only_password
+      PGDATABASE: chude02_test
+    steps:
+      - uses: actions/checkout@v4
+      - name: Chạy lần lượt sql/postgresql/*.sql
+        run: |
+          shopt -s nullglob
+          files=(sql/postgresql/*.sql)
+          if [ ${#files[@]} -eq 0 ]; then
+            echo "::notice::Chưa có sql/postgresql/*.sql trên nhánh này — bỏ qua."
+            exit 0
+          fi
+          for f in "${files[@]}"; do
+            echo "== $f"
+            psql -v ON_ERROR_STOP=1 -f "$f"
+          done
