@@ -20,12 +20,12 @@
 
 ## D2 — Dữ liệu & extract
 
-| Task | Owner | Status |
-|---|---|---|
-| Sinh 60 students + 80 payments | Trí | Todo |
-| Seed MySQL + extract CSV/MySQL | Trí | Todo |
-| Profile dữ liệu + test matrix | Đạo | Todo |
-| Load skeleton PostgreSQL + verify | Đức Anh | Todo |
+| Task | Owner | Status | Evidence |
+|---|---|---|---|
+| Sinh 60 students + 80 payments | Trí | Done | `scripts/generate_data.py`, `data/raw/students.csv`, `payments_seed.sql` |
+| Seed MySQL + extract CSV/MySQL | Trí | Done | `data/raw/payments_seed.sql`, `src/etl/extract.py` |
+| Profile dữ liệu + test matrix | Đạo | Todo | `docs/data_profile.md` |
+| Verify schema + load skeleton PostgreSQL | Đức Anh | Todo | `sql/postgresql/03_verify.sql` |
 
 ## Quy ước cập nhật
 

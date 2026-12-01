@@ -1,4 +1,4 @@
-.PHONY: config up down ps logs logs-mysql logs-postgres reset install psql
+.PHONY: config up down ps logs logs-mysql logs-postgres reset install psql generate seed
 
 config:
 	docker compose config
@@ -30,3 +30,9 @@ reset:
 
 install:
 	python3 -m pip install -r requirements.txt
+
+generate:
+	python3 scripts/generate_data.py
+
+seed:
+	docker compose exec -T mysql sh -c 'mysql -u"$$MYSQL_USER" -p"$$MYSQL_PASSWORD" "$$MYSQL_DATABASE"' < data/raw/payments_seed.sql
