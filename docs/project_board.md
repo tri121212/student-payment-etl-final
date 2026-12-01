@@ -1,7 +1,7 @@
-# Project board — D1 mirror
+# Project board — D1–D3 mirror
 
 > **Source of truth:** Notion `ETL_10Day_Sprint_v2`.
-> File này là bản mirror trong repo để ai clone repo cũng thấy trạng thái D1.
+> File này ghi trạng thái công việc trong repo.
 
 ## D1 — Chốt hợp đồng & dựng xương sống
 
@@ -25,7 +25,15 @@
 | Sinh 60 students + 80 payments | Trí | Done | `scripts/generate_data.py`, `data/raw/students.csv`, `payments_seed.sql` |
 | Seed MySQL + extract CSV/MySQL | Trí | Done | `data/raw/payments_seed.sql`, `src/etl/extract.py` |
 | Profile dữ liệu + test matrix | Đạo | Todo | `docs/data_profile.md` |
-| Verify schema + load skeleton PostgreSQL | Đức Anh | Todo | `sql/postgresql/03_verify.sql` |
+| Verify schema PostgreSQL | Đức Anh | Done | `sql/postgresql/03_verify.sql` đã merge |
+
+## D3 — Transform, Load & E2E skeleton
+
+| Task | Owner | Status | Evidence |
+|---|---|---|---|
+| Chuẩn hóa dữ liệu và kiểm thử | Đạo | Todo | `src/etl/transform.py` |
+| Load PostgreSQL, staging và nhật ký chạy | Đức Anh | Doing — chờ review | `src/etl/load.py`, `tests/test_load.py` |
+| CLI và chạy 10 dòng E2E qua các bước | Trí, cả nhóm | Todo | `src/etl/cli.py` |
 
 ## Quy ước cập nhật
 
