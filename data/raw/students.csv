@@ -1,0 +1,61 @@
+ma_sv,ho_ten,ngay_sinh,email,lop,cap_nhat
+SV001,Nguyễn Văn An,2003-05-18,student001@example.edu.vn,CNTT-02,2026-11-20 08:01:00
+SV_002,Trần Thị Bình,02-10-2003,student002@example.edu.vn,CNTT-03,2026-11-20 08:02:00
+003,Lê Minh Cường,16/02/2004,student003@example.edu.vn,KT-01,2026-11-20 08:03:00
+ sv-004 ,Phạm Quang Dung,2004-07-02,student004@example.edu.vn,KT-02,2026-11-20 08:04:00
+SV005,Hoàng Ngọc Em,16-11-2004, Student005@Example.EDU.VN ,CNTT-01,2026-11-20 08:05:00
+SV_006,Huỳnh Thanh Giang,02/04/2005,student006@example.edu.vn,CNTT-02,2026-11-20 08:06:00
+007,Phan Hữu Hà,2005-08-17,student007@example.edu.vn,CNTT-03,2026-11-20 08:07:00
+ sv-008 ,Vũ Gia Hùng,01-01-2006,student008@example.edu.vn,KT-01,2026-11-20 08:08:00
+SV009,Võ Bảo Linh,14/05/2003,student009@example.edu.vn,KT-02,2026-11-20 08:09:00
+SV_010,Đặng Thu Mai,2003-09-28, Student010@Example.EDU.VN ,CNTT-01,2026-11-20 08:10:00
+011,Bùi Văn Nam,12-02-2004,student011@example.edu.vn,CNTT-02,2026-11-20 08:11:00
+ sv-012 ,Đỗ Thị Oanh,28/06/2004,student012@example.edu.vn,CNTT-03,2026-11-20 08:12:00
+SV013,Hồ Minh Phúc,2004-11-12,student013@example.edu.vn,KT-01,2026-11-20 08:13:00
+SV_014,Ngô Quang Quỳnh,29-03-2005,student014@example.edu.vn,KT-02,2026-11-20 08:14:00
+015,Dương Ngọc Sơn,13/08/2005, Student015@Example.EDU.VN ,CNTT-01,2026-11-20 08:15:00
+ sv-016 ,Nguyễn Thanh Trang,2005-12-28,student016@example.edu.vn,CNTT-02,2026-11-20 08:16:00
+SV017,Trần Hữu Tú,10-05-2003,student017@example.edu.vn,CNTT-03,2026-11-20 08:17:00
+SV_018,Lê Gia Uyên,24/09/2003,student018@example.edu.vn,KT-01,2026-11-20 08:18:00
+019,Phạm Bảo Vy,2004-02-08,student019@example.edu.vn,KT-02,2026-11-20 08:19:00
+ sv-020 ,Hoàng Thu Yến,24-06-2004, Student020@Example.EDU.VN ,CNTT-01,2026-11-20 08:20:00
+SV021,Huỳnh Văn An,08/11/2004,student021@example.edu.vn,CNTT-02,2026-11-20 08:21:00
+SV_022,Phan Thị Bình,2005-03-25,student022@example.edu.vn,CNTT-03,2026-11-20 08:22:00
+023,Vũ Minh Cường,09-08-2005,student023@example.edu.vn,KT-01,2026-11-20 08:23:00
+ sv-024 ,Võ Quang Dung,24/12/2005,student024@example.edu.vn,KT-02,2026-11-20 08:24:00
+SV025,Đặng Ngọc Em,2003-05-06, Student025@Example.EDU.VN ,CNTT-01,2026-11-20 08:25:00
+SV_026,Bùi Thanh Giang,20-09-2003,student026@example.edu.vn,CNTT-02,2026-11-20 08:26:00
+027,Đỗ Hữu Hà,04/02/2004,student027@example.edu.vn,CNTT-03,2026-11-20 08:27:00
+ sv-028 ,Hồ Gia Hùng,2004-06-20,student028@example.edu.vn,KT-01,2026-11-20 08:28:00
+SV029,Ngô Bảo Linh,04-11-2004,student029@example.edu.vn,KT-02,2026-11-20 08:29:00
+SV_030,Dương Thu Mai,21/03/2005, Student030@Example.EDU.VN ,CNTT-01,2026-11-20 08:30:00
+031,Nguyễn Văn Nam,2005-08-05,student031@example.edu.vn,CNTT-02,2026-11-20 08:31:00
+ sv-032 ,Trần Thị Oanh,20-12-2005,student032@example.edu.vn,CNTT-03,2026-11-20 08:32:00
+SV033,Lê Minh Phúc,02/05/2003,student033@example.edu.vn,KT-01,2026-11-20 08:33:00
+SV_034,Phạm Quang Quỳnh,2003-09-16,student034@example.edu.vn,KT-02,2026-11-20 08:34:00
+035,Hoàng Ngọc Sơn,31-01-2004, Student035@Example.EDU.VN ,CNTT-01,2026-11-20 08:35:00
+ sv-036 ,Huỳnh Thanh Trang,16/06/2004,student036@example.edu.vn,CNTT-02,2026-11-20 08:36:00
+SV037,Phan Hữu Tú,2004-10-31,student037@example.edu.vn,CNTT-03,2026-11-20 08:37:00
+SV_038,Vũ Gia Uyên,17-03-2005,student038@example.edu.vn,KT-01,2026-11-20 08:38:00
+039,Võ Bảo Vy,01/08/2005,student039@example.edu.vn,KT-02,2026-11-20 08:39:00
+ sv-040 ,Đặng Thu Yến,2005-12-16, Student040@Example.EDU.VN ,CNTT-01,2026-11-20 08:40:00
+SV041,Bùi Văn An,28-04-2003,student041@example.edu.vn,CNTT-02,2026-11-20 08:41:00
+SV_042,Đỗ Thị Bình,12/09/2003,student042@example.edu.vn,CNTT-03,2026-11-20 08:42:00
+043,Hồ Minh Cường,2004-01-27,student043@example.edu.vn,KT-01,2026-11-20 08:43:00
+ sv-044 ,Ngô Quang Dung,12-06-2004,student044@example.edu.vn,KT-02,2026-11-20 08:44:00
+SV045,Dương Ngọc Em,27/10/2004, Student045@Example.EDU.VN ,CNTT-01,2026-11-20 08:45:00
+SV_12A,Lê Văn Cường,15/07/2004,cuong@example.edu.vn,CNTT-01,2026-11-20 09:15:00
+12/001,Phạm Thị Dung,2004-09-02,dung@example.edu.vn,KT-01,2026-11-20 09:20:00
+SVABC,Hoàng Văn Em,2004-12-01,em@example.edu.vn,CNTT-02,2026-11-20 09:25:00
+SV900001,Nguyễn Thị Hà,31/02/2004,ha@example.edu.vn,CNTT-01,2026-11-20 09:30:00
+SV900002,Trần Văn Hùng,2004-13-01,hung@example.edu.vn,KT-02,2026-11-20 09:35:00
+SV900003,Lê Thị Linh,10/10/2004,dung@,CNTT-03,2026-11-20 09:40:00
+SV900004,,11/11/2004,missing-name@example.edu.vn,KT-01,2026-11-20 09:45:00
+SV001,Nguyễn Văn An,2003-05-18,student001@example.edu.vn,CNTT-02,2026-11-20 08:01:00
+SV_002,Trần Thị Bình,02-10-2003,student002@example.edu.vn,CNTT-03,2026-11-20 08:02:00
+003,Lê Minh Cường,16/02/2004,student003@example.edu.vn,KT-01,2026-11-20 08:03:00
+ sv-004 ,Phạm Quang Dung,2004-07-02,student004@example.edu.vn,KT-02,2026-11-20 08:04:00
+SV005,Hoàng Ngọc Em,16-11-2004, Student005@Example.EDU.VN ,CNTT-01,2026-11-20 08:05:00
+SV_006,Huỳnh Thanh Giang (conflict),02/04/2005,student006@example.edu.vn,CNTT-03,2026-11-21 08:06:00
+007,Phan Hữu Hà (conflict),2005-08-17,student007@example.edu.vn,KT-02,2026-11-19 08:07:00
+ sv-008 ,Vũ Gia Hùng (conflict),01-01-2006,student008@example.edu.vn,CNTT-03,2026-11-22 08:08:00

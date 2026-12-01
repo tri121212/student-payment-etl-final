@@ -98,6 +98,7 @@ Hoặc dùng `make psql` để mở psql trong container đích.
 ├── data/raw/               # Dữ liệu mẫu; dữ liệu thật không commit
 ├── docs/                   # Contract, mapping, DQ rules, kickoff, board
 ├── reports/                # Evidence từng lần chạy (D5, D7)
+├── scripts/                # Generator dữ liệu nguồn D2
 ├── sql/
 │   ├── mysql/              # Seed nguồn MySQL
 │   └── postgresql/         # Schema + smoke test target PostgreSQL
@@ -124,6 +125,17 @@ Hoặc dùng `make psql` để mở psql trong container đích.
 
 Chi tiết: [`docs/d1_kickoff.md`](docs/d1_kickoff.md)
 Bằng chứng chạy D1: [`reports/d1_evidence.md`](reports/d1_evidence.md)
+
+### D2 — Dữ liệu nguồn & extract
+
+- [x] Sinh `students.csv` 60 dòng + `payments_seed.sql` 80 dòng
+- [x] Seed MySQL nguồn, kiểm tra 80 dòng và 6 nhóm trùng
+- [x] `src/etl/extract.py` đọc CSV + MySQL, giữ `source_row_no`
+- [x] Test extract cơ bản
+- [ ] Data profile + test matrix — Đạo
+- [ ] Verify schema/load skeleton — Đức Anh
+
+Bằng chứng D2: [`reports/d2_ingestion_evidence.md`](reports/d2_ingestion_evidence.md)
 
 ---
 
@@ -161,6 +173,8 @@ make logs          # log cả hai
 make logs-mysql    # log MySQL
 make logs-postgres # log PostgreSQL
 make psql          # mở psql trong target
+make generate      # sinh lại students.csv + payments_seed.sql
+make seed          # nạp payments_seed.sql vào MySQL nguồn
 make down          # dừng container (giữ volume)
 make reset         # xóa volume và dựng lại (cẩn thận: mất dữ liệu local)
 ```
