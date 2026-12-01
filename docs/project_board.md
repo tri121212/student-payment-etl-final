@@ -8,15 +8,15 @@
 | Task | Owner | Status | Evidence |
 |---|---|---|---|
 | Repo, README, `.gitignore`, `.env.example`, `requirements.txt` | Trí | Done | Commit D1 |
-| `docker-compose.yml` MySQL 8.4 + healthcheck | Trí | Done | `docker compose config`; `docker compose ps` healthy; container `student-payment-etl-mysql` |
-| Cấu trúc `src/etl`, `sql`, `docs`, `tests`, `data/raw` | Trí | Done | Commit D1 |
+| `docker-compose.yml` MySQL 8.4 nguồn + PostgreSQL 16 đích + healthcheck | Trí | Done | `docker compose config`; `docker compose ps` healthy; containers `student-payment-etl-mysql`, `student-payment-etl-postgres` |
+| Cấu trúc `src/etl`, `sql/mysql`, `sql/postgresql`, `docs`, `tests`, `data/raw` | Trí | Done | Commit D1 |
 | 5 dòng mẫu mỗi nguồn | Trí | Done | `data/raw/students_sample.csv`, `payments_sample.sql` |
 | Kickoff notes + interface contract | Trí | Done | `docs/d1_kickoff.md` |
 | Data contract v1 | Đạo | Todo | `docs/data_contract.md` |
 | Mapping v0 | Đạo | Todo | `docs/mapping.md` |
 | 15 rule DQ v0 | Đạo | Todo | `docs/dq_rules.md` |
-| Schema đích v1 | Đức Anh | Todo | `sql/01_schema.sql` |
-| Xác nhận 10 quyết định | Cả nhóm | Todo | Chat/Notion |
+| Schema đích v1 PostgreSQL | Đức Anh | Done | `sql/postgresql/01_schema.sql`, `02_smoke_d1.sql` |
+| Xác nhận 11 quyết định | Cả nhóm | Todo | Chat/Notion |
 
 ## D2 — Dữ liệu & extract
 
@@ -25,7 +25,7 @@
 | Sinh 60 students + 80 payments | Trí | Todo |
 | Seed MySQL + extract CSV/MySQL | Trí | Todo |
 | Profile dữ liệu + test matrix | Đạo | Todo |
-| Hoàn thiện DDL + verify draft | Đức Anh | Todo |
+| Load skeleton PostgreSQL + verify | Đức Anh | Todo |
 
 ## Quy ước cập nhật
 

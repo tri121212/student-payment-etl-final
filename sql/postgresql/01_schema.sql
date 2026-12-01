@@ -1,4 +1,4 @@
--- PostgreSQL 18. Install once in the database designated for this ETL.
+-- PostgreSQL 16+ (tested on 16 locally and 18 in CI). Install once in the database designated for this ETL.
 BEGIN;
 
 CREATE SCHEMA chude02_etl;
