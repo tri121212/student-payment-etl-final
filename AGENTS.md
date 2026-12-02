@@ -4,7 +4,7 @@
 > **Repo:** https://github.com/tri121212/student-payment-etl-final
 > **Nhánh chính:** `main`
 > **Commit bàn giao:** `1ae77c5`
-> **Trạng thái:** D1 + D2 đã xong; D3–D5 chưa hoàn tất.
+> **Trạng thái:** D1 + D2 đã xong. Load D3 đã có trên nhánh tính năng và đang chờ review. E2E D3 và các mốc D4–D5 đang mở.
 > **Đọc file này trước khi sửa code.** Nếu tài liệu và code khác nhau, ưu tiên code thực tế và cập nhật lại file này.
 
 ---
@@ -147,9 +147,11 @@ student-payment-etl-final/
 │       └── 03_verify.sql          # Đối soát, SHA-256, duplicate/orphan
 ├── src/etl/
 │   ├── __init__.py
-│   └── extract.py                 # Extract CSV + MySQL
+│   ├── extract.py                 # Extract CSV + MySQL
+│   └── load.py                    # Staging + Load PostgreSQL D3
 ├── tests/
-│   └── test_extract.py            # 6 test hiện có
+│   ├── test_extract.py
+│   └── test_load.py
 ├── docker-compose.yml             # MySQL 8.4 + PostgreSQL 16
 ├── Makefile
 ├── requirements.txt
@@ -171,12 +173,10 @@ Các file sau được nhắc trong kế hoạch nhưng chưa có trong repo:
 - `src/etl/transform.py`
 - `src/etl/validate.py`
 - `src/etl/dedup.py`
-- `src/etl/load.py`
 - `src/etl/cli.py`
 - `src/etl/logging.py`
 - `tests/test_transform.py`
 - `tests/test_validate.py`
-- `tests/test_load.py`
 
 Không được giả định các file này đã có.
 
@@ -230,7 +230,7 @@ Không được giả định các file này đã có.
 
 ### 5.1. D3 — Transform, validate, dedup, load skeleton
 
-Đây là phần **chưa có code**. Cần triển khai:
+Load D3 nằm ở `src/etl/load.py` và có test tại `tests/test_load.py`. `load_batch` nhận dữ liệu thô và hợp lệ, ghi staging rồi nạp sinh viên trước thanh toán. Cần tích hợp với Transform và CLI.
 
 - `transform_students` / `transform_payments` theo interface trong `docs/d1_kickoff.md`.
 - Chuẩn hóa:
@@ -244,7 +244,6 @@ Không được giả định các file này đã có.
   - Trùng tuyệt đối.
   - Trùng khóa, khác dữ liệu.
   - Cùng timestamp khác hash → quarantine.
-- `load.py` skeleton: 10 dòng vào PostgreSQL, transaction, run log.
 - `cli.py` orchestrator.
 
 ### 5.2. Tài liệu Gate G1/G2
@@ -270,7 +269,7 @@ Không được giả định các file này đã có.
 
 ### P0 — Chặn tiến độ
 
-1. **Chưa có ETL end-to-end.** Mới có extract; chưa có transform, validate, dedup, load, CLI.
+1. **Chưa có ETL end-to-end.** Extract và Load D3 đã có. Còn Transform, Validate, Dedup và CLI.
 2. **Chưa chạy run 1/run 2.** Chưa có bằng chứng `inserted = 0`; đây là yêu cầu bắt buộc của đề.
 3. **Chưa có data contract/DQ rules.** Chưa thể chốt hành vi reject và mapping.
 
@@ -420,7 +419,7 @@ Yêu cầu:
 - [ ] `src/etl/transform.py`
 - [ ] `src/etl/validate.py`
 - [ ] `src/etl/dedup.py`
-- [ ] `src/etl/load.py` (10 dòng)
+- [x] `src/etl/load.py` (bản insert-only, chờ review)
 - [ ] `src/etl/cli.py`
 - [ ] Test normalize/validate/dedup
 - [ ] Chạy 10 dòng E2E vào PostgreSQL

@@ -2,7 +2,7 @@
 
 ETL pipeline tích hợp **hồ sơ sinh viên (CSV)** và **thanh toán (MySQL)** thành một **PostgreSQL target** tổng hợp, có kiểm tra chất lượng và chạy lại an toàn.
 
-> **Trạng thái:** D1 — scaffold, MySQL nguồn + PostgreSQL đích, schema target v1.
+> **Trạng thái:** D3 đang tích hợp. D2 đã có dữ liệu nguồn, Extract và SQL đối soát.
 > **Nhóm:** Trí · Đạo · Đức Anh
 > **Mục tiêu:** đồ án Nhập môn Tích hợp Hệ thống + portfolio cạnh tranh học bổng.
 
@@ -133,9 +133,19 @@ Bằng chứng chạy D1: [`reports/d1_evidence.md`](reports/d1_evidence.md)
 - [x] `src/etl/extract.py` đọc CSV + MySQL, giữ `source_row_no`
 - [x] Test extract cơ bản
 - [ ] Data profile + test matrix — Đạo
-- [ ] Verify schema/load skeleton — Đức Anh
+- [x] Đối soát schema đích — Đức Anh, `sql/postgresql/03_verify.sql`
 
 Bằng chứng D2: [`reports/d2_ingestion_evidence.md`](reports/d2_ingestion_evidence.md)
+
+### D3 — Load PostgreSQL
+
+CLI có thể gọi `etl.load.load_batch(engine, raw_students, raw_payments, valid_students, valid_payments, run_id)`.
+`engine` là SQLAlchemy engine của PostgreSQL. DataFrame hợp lệ đến từ bước Transform,
+giữ `source_row_no` của nguồn, dùng `Decimal` cho số tiền và timestamp có múi giờ.
+Hàm ghi staging, nạp sinh viên trước thanh toán và trả về UUID cùng số liệu nạp của hai bảng.
+Khi lỗi, PostgreSQL rollback staging và bảng đích. Nhật ký giữ trạng thái `FAILED`.
+Phiên bản D3 dùng insert, còn cập nhật khi trùng khóa được triển khai ở D4.
+Skeleton chỉ nhận batch hoàn toàn hợp lệ; chưa hỗ trợ ghi reject log và sẽ từ chối batch có bản ghi bị loại.
 
 ---
 
