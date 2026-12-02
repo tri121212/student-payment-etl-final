@@ -12,9 +12,9 @@
 | Cấu trúc `src/etl`, `sql/mysql`, `sql/postgresql`, `docs`, `tests`, `data/raw` | Trí | Done | Commit D1 |
 | 5 dòng mẫu mỗi nguồn | Trí | Done | `data/raw/students_sample.csv`, `payments_sample.sql` |
 | Kickoff notes + interface contract | Trí | Done | `docs/d1_kickoff.md` |
-| Data contract v1 | Đạo | Todo | `docs/data_contract.md` |
-| Mapping v0 | Đạo | Todo | `docs/mapping.md` |
-| 15 rule DQ v0 | Đạo | Todo | `docs/dq_rules.md` |
+| Data contract v1 | Đạo | Doing — chờ review | `docs/data_contract.md` |
+| Mapping v1 | Đạo | Doing — chờ review | `docs/mapping.md` |
+| 18 rule DQ v1 | Đạo | Doing — chờ review | `docs/dq_rules.md` |
 | Schema đích v1 PostgreSQL | Đức Anh | Done | `sql/postgresql/01_schema.sql`, `02_smoke_d1.sql` |
 | Xác nhận 11 quyết định | Cả nhóm | Todo | Chat/Notion |
 
