@@ -468,20 +468,17 @@ Yêu cầu:
 
 Minh Tri là chủ repo và người chốt hướng đi. Không tự ý đổi kiến trúc lớn mà không báo.
 
-### 10.2. Kế hoạch 10 ngày
+### 10.2. Kế hoạch 7 ngày
 
 - D1: 27/11/2026 — contract + skeleton.
 - D2: 28/11/2026 — data + extract.
 - D3: 29/11/2026 — transform + E2E 10 dòng.
 - D4: 30/11/2026 — full pipeline.
-- D5: 01/12/2026 — run 1 baseline.
-- D6: 02/12/2026 — hardening/test.
-- D7: 03/12/2026 — run 2 proof.
-- D8: 04/12/2026 — báo cáo/slide.
-- D9: 05/12/2026 — rehearsal.
-- D10: 06/12/2026 — nộp.
+- D5: 03/12/2026 — tích hợp và Run 1. Đức Anh rà Load D4, đối soát và lưu run ID, log, checksum.
+- D6: 04/12/2026 — kiểm thử và Run 2 trên target Run 1, đối chiếu checksum và hoàn thiện báo cáo.
+- D7: 05/12/2026 — diễn tập, sao lưu và bàn giao trước 17:00.
 
-**Tính đến 01/12/2026, D1 + D2 đã xong; D3–D5 chưa xong.** Nhóm đang trễ khoảng 2–3 ngày so với lịch gốc. Cần nén D3–D5, không mở thêm scope.
+Lịch D5–D7 áp dụng theo [Notion kế hoạch 7 ngày](https://app.notion.com/p/ChuDe02_KeHoach_7Ngay-38b0603862c382a99bdc016ef11068a4). Mốc nộp theo lịch cũ là 17:00 ngày 06/12.
 
 ### 10.3. Quyết định kiến trúc quan trọng
 

@@ -57,6 +57,8 @@ Với PostgreSQL cài trực tiếp, dùng `psql -v ON_ERROR_STOP=1 -f sql/postg
 
 Lưu kết quả sau từng lần chạy để so sánh. SHA-256 phản ánh các trường nghiệp vụ của từng bảng đích tại thời điểm truy vấn. Sắp theo khóa và chuẩn hóa thời gian về UTC để phép so sánh độc lập với thứ tự ghi và múi giờ phiên kết nối. Bộ đếm mỗi lượt được đọc từ `etl_run_log`.
 
+Đối với Run 1, tìm đúng `run_id` trong bảng đối soát. Kiểm tra staging **60 sinh viên + 80 thanh toán** và reject **15 + 20**. Hai cột `extracted_count_matches` và `rejected_count_matches` phải là `t` để xác nhận số dòng đã ghi khớp nhật ký. Bảng cuối thống kê reject theo nguồn, mã lỗi và mức độ. Lưu đầu ra đầy đủ của Run 1 để so với Run 2 trên cùng target.
+
 Nạp mẫu MySQL:
 
 ```bash
