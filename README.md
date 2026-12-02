@@ -2,7 +2,7 @@
 
 ETL pipeline tích hợp **hồ sơ sinh viên (CSV)** và **thanh toán (MySQL)** thành một **PostgreSQL target** tổng hợp, có kiểm tra chất lượng và chạy lại an toàn.
 
-> **Trạng thái:** D3 đang tích hợp. D2 đã có dữ liệu nguồn, Extract và SQL đối soát.
+> **Trạng thái:** Load D4 có upsert và nhật ký lỗi. Còn ghép Transform và CLI.
 > **Nhóm:** Trí · Đạo · Đức Anh
 > **Mục tiêu:** đồ án Nhập môn Tích hợp Hệ thống + portfolio cạnh tranh học bổng.
 
@@ -137,14 +137,17 @@ Bằng chứng chạy D1: [`reports/d1_evidence.md`](reports/d1_evidence.md)
 
 Bằng chứng D2: [`reports/d2_ingestion_evidence.md`](reports/d2_ingestion_evidence.md)
 
-### D3 — Load PostgreSQL
+### D4 — Load PostgreSQL
 
-CLI có thể gọi `etl.load.load_batch(engine, raw_students, raw_payments, valid_students, valid_payments, run_id)`.
+CLI có thể gọi `etl.load.load_batch(engine, raw_students, raw_payments, valid_students, valid_payments, run_id, rejected_students=..., rejected_payments=...)`.
 `engine` là SQLAlchemy engine của PostgreSQL. DataFrame hợp lệ đến từ bước Transform,
 giữ `source_row_no` của nguồn, dùng `Decimal` cho số tiền và timestamp có múi giờ.
-Hàm ghi staging, nạp sinh viên trước thanh toán và trả về UUID cùng số liệu nạp của hai bảng.
-Khi lỗi, PostgreSQL rollback staging và bảng đích. Nhật ký giữ trạng thái `FAILED`.
-Phiên bản D3 dùng insert, còn cập nhật khi trùng khóa được triển khai ở D4.
+Các DataFrame reject dùng `source_row_no`, `rule_code`, `severity` và có thể truyền `error_message`.
+Mỗi dòng thô phải có đúng một kết quả hợp lệ hoặc bị loại. Hàm lưu nhật ký reject từ payload gốc.
+
+Load upsert sinh viên trước thanh toán, trả về UUID và số dòng chèn, cập nhật, giữ nguyên cho hai bảng.
+Khóa đã có chỉ nhận bản cập nhật nguồn có timestamp mới hơn. Với thanh toán, chỉ trạng thái được cập nhật.
+Khi lỗi, PostgreSQL rollback staging, reject và bảng đích. Nhật ký lượt chạy giữ trạng thái `FAILED`.
 Skeleton chỉ nhận batch hoàn toàn hợp lệ; chưa hỗ trợ ghi reject log và sẽ từ chối batch có bản ghi bị loại.
 
 ---

@@ -4,7 +4,7 @@
 > **Repo:** https://github.com/tri121212/student-payment-etl-final
 > **Nhánh chính:** `main`
 > **Commit bàn giao:** `1ae77c5`
-> **Trạng thái:** D1 + D2 đã xong. Load D3 đã có trên nhánh tính năng và đang chờ review. E2E D3 và các mốc D4–D5 đang mở.
+> **Trạng thái:** D1 + D2 đã xong và Load D3 đã merge. Load D4 có upsert và nhật ký reject, chờ review. Cần ghép Transform và CLI để chạy E2E.
 > **Đọc file này trước khi sửa code.** Nếu tài liệu và code khác nhau, ưu tiên code thực tế và cập nhật lại file này.
 
 ---
@@ -257,6 +257,8 @@ Load D3 nằm ở `src/etl/load.py` và có test tại `tests/test_load.py`. `lo
 - [ ] 11 quyết định trong `docs/d1_kickoff.md` được cả nhóm xác nhận.
 
 ### 5.3. D4–D5
+
+Load D4 ghi staging, reject và bảng đích trong cùng transaction. Load chỉ nhận đầu vào đã phân loại ở Transform. Sinh viên cập nhật theo SCD1 khi có timestamp mới hơn. Thanh toán đã có khóa chỉ cập nhật trạng thái. Run log ghi riêng số dòng chèn, cập nhật và giữ nguyên.
 
 - [ ] Full pipeline 140 bản ghi.
 - [ ] Quality gate (reject > 30% thì dừng).
