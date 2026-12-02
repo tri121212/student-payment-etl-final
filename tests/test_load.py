@@ -100,3 +100,20 @@ def test_load_payments_refuses_float_amount():
             pd.DataFrame([{"amount": 2.25}]), uuid4()
         )
     connection.execute.assert_not_called()
+
+
+def test_load_batch_refuses_unlogged_rejections():
+    engine = Mock()
+    failed = Mock()
+    engine.begin.side_effect = [
+        nullcontext(Mock()),
+        nullcontext(Mock()),
+        nullcontext(failed),
+    ]
+    raw = pd.DataFrame([{"source_row_no": 1}])
+    empty = pd.DataFrame()
+
+    with pytest.raises(ValueError, match="cannot record rejected rows"):
+        load_batch(engine, raw, empty, empty, empty)
+
+    assert "FAILED" in str(failed.execute.call_args.args[0])

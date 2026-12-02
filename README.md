@@ -145,6 +145,7 @@ giữ `source_row_no` của nguồn, dùng `Decimal` cho số tiền và timesta
 Hàm ghi staging, nạp sinh viên trước thanh toán và trả về UUID cùng số liệu nạp của hai bảng.
 Khi lỗi, PostgreSQL rollback staging và bảng đích. Nhật ký giữ trạng thái `FAILED`.
 Phiên bản D3 dùng insert, còn cập nhật khi trùng khóa được triển khai ở D4.
+Skeleton chỉ nhận batch hoàn toàn hợp lệ; chưa hỗ trợ ghi reject log và sẽ từ chối batch có bản ghi bị loại.
 
 ---
 

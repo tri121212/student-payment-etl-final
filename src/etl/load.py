@@ -159,6 +159,11 @@ def load_batch(
                     raise ValueError(
                         "Each normalized row must refer to a distinct staged row"
                     )
+                if len(raw_records) != len(valid):
+                    raise ValueError(
+                        "Insert-only skeleton cannot record rejected rows; "
+                        "provide fully valid batches"
+                    )
                 if raw_records:
                     connection.execute(
                         statement,
