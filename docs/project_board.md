@@ -31,16 +31,22 @@
 
 | Task | Owner | Status | Evidence |
 |---|---|---|---|
-| Chuẩn hóa dữ liệu và kiểm thử | Đạo | Todo | `src/etl/transform.py` |
+| Chuẩn hóa dữ liệu và kiểm thử | Đạo | Done — đã merge | `src/etl/transform.py`, PR #6; quy tắc đề xuất vẫn cần nhóm xác nhận |
 | Load PostgreSQL, staging và nhật ký chạy | Đức Anh | Done | Đã merge vào main tại `7228a1a` |
-| CLI và chạy 10 dòng E2E qua các bước | Trí, cả nhóm | Todo | `src/etl/cli.py` |
+| CLI và tích hợp end-to-end | Trí, cả nhóm | Doing — kiểm thử | `src/etl/cli.py`; chờ chạy chính thức và lưu evidence |
 
 ## D4 — Pipeline đầy đủ
 
 | Task | Owner | Status | Evidence |
 |---|---|---|---|
-| Upsert sinh viên, cập nhật trạng thái thanh toán, reject log và đối soát | Đức Anh | Doing — chờ review | `src/etl/load.py`, `tests/test_load.py`, `sql/postgresql/03_verify.sql` |
-| Ghép Transform và CLI, chạy bộ 140 dòng nguồn | Cả nhóm | Todo | Cần dữ liệu chuẩn hóa và danh sách reject từ Transform |
+| Upsert sinh viên, cập nhật trạng thái thanh toán và reject log | Đức Anh | Done — đã merge | `src/etl/load.py`, `tests/test_load.py`, PR #6 |
+| Ghép Transform và CLI, chạy bộ 140 dòng nguồn | Cả nhóm | Doing — chờ Run 1 chính thức | Đã kiểm thử tích hợp trên database tạm; chưa lưu evidence chính thức |
+
+## Lịch mới — D5–D7
+
+- 03/12 (D5): tích hợp, chạy Run 1 và lưu đối soát.
+- 04/12 (D6): kiểm thử, chạy Run 2 trên cùng target, so checksum và hoàn thiện báo cáo.
+- 05/12 (D7): diễn tập, kiểm tra bộ nộp và bàn giao trước 17:00.
 
 ## Quy ước cập nhật
 

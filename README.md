@@ -148,7 +148,20 @@ Mỗi dòng thô phải có đúng một kết quả hợp lệ hoặc bị lo�
 Load upsert sinh viên trước thanh toán, trả về UUID và số dòng chèn, cập nhật, giữ nguyên cho hai bảng.
 Khóa đã có chỉ nhận bản cập nhật nguồn có timestamp mới hơn. Với thanh toán, chỉ trạng thái được cập nhật.
 Khi lỗi, PostgreSQL rollback staging, reject và bảng đích. Nhật ký lượt chạy giữ trạng thái `FAILED`.
-Skeleton chỉ nhận batch hoàn toàn hợp lệ; chưa hỗ trợ ghi reject log và sẽ từ chối batch có bản ghi bị loại.
+### CLI tích hợp
+
+Sau khi cấu hình `.env`, chạy `make up` và `make seed` trên dữ liệu demo:
+
+```bash
+PYTHONPATH=src python -m etl.cli run --dry-run
+PYTHONPATH=src python -m etl.cli run --full
+```
+
+`--dry-run` extract, chuẩn hóa, kiểm tra và in thống kê JSON, không ghi target.
+`--full` ghi staging, reject log và target PostgreSQL; khi tỷ lệ reject vượt
+30%, lệnh dừng trước khi ghi. Cả hai trả exit code 2 nếu quality gate không đạt
+và 1 nếu có lỗi. `--students-csv PATH` chọn file CSV nguồn khác. Mỗi lượt có
+`run_id`; ở `--full`, ID này được ghi vào `etl_run_log`.
 
 ---
 
