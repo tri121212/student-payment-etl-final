@@ -1,0 +1,19 @@
+BEGIN
+SET
+ target_table | row_count |                         business_sha256
+--------------+-----------+------------------------------------------------------------------
+ dim_student  |        45 | c8c84c29f566bcc7992cac39ea050ddc0f23797a3fd71ac8f509f7484e5605d9
+ fact_payment |        60 | 66ae2f032d18b953a8599078464431c143beecb4bc5d7ff3777b8ca035ba4406
+(2 rows)
+
+ duplicate_student_keys | duplicate_payment_keys | orphan_payments
+------------------------+------------------------+-----------------
+                      0 |                      0 |               0
+(1 row)
+
+                run_id                |          started_at           |          finished_at          | status  | extracted_count | valid_count | rejected_count | inserted_count | updated_count | unchanged_count
+--------------------------------------+-------------------------------+-------------------------------+---------+-----------------+-------------+----------------+----------------+---------------+-----------------
+ 95966540-c259-4ede-b70b-2853dcda202c | 2026-12-02 13:33:47.601075+00 | 2026-12-02 13:33:47.651879+00 | SUCCESS |             140 |         105 |             35 |            105 |             0 |               0
+(1 row)
+
+COMMIT
