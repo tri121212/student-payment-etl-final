@@ -8,5 +8,7 @@
 | `mapping.md` | Đạo | Ánh xạ nguồn → đích, quy tắc biến đổi |
 | `dq_rules.md` | Đạo | Mã lỗi, severity, action, test case |
 | `schema.md` | Đức Anh | Giải thích DDL, khóa, chính sách cập nhật |
+| `data_profile.md` | Đạo | Profile bộ dữ liệu D2, đối chiếu blueprint |
+| `test_matrix.md` | Đạo | 18 case test Transform/DQ và test tương ứng |
 
-> Chưa tạo các file của Đạo/Đức Anh để tránh giẫm quyền sở hữu. Hai bạn tạo theo template trong kế hoạch 10 ngày.
+> `schema.md` chưa có — Đức Anh tạo.
