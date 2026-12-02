@@ -24,7 +24,7 @@
 |---|---|---|---|
 | Sinh 60 students + 80 payments | Trí | Done | `scripts/generate_data.py`, `data/raw/students.csv`, `payments_seed.sql` |
 | Seed MySQL + extract CSV/MySQL | Trí | Done | `data/raw/payments_seed.sql`, `src/etl/extract.py` |
-| Profile dữ liệu + test matrix | Đạo | Todo | `docs/data_profile.md` |
+| Profile dữ liệu + test matrix | Đạo | Doing — chờ review | `docs/data_profile.md`, `docs/test_matrix.md` |
 | Verify schema PostgreSQL | Đức Anh | Done | `sql/postgresql/03_verify.sql` đã merge |
 
 ## D3 — Transform, Load & E2E skeleton
