@@ -1,3 +1,5 @@
+import sqlite3
+from decimal import Decimal
 from pathlib import Path
 
 import pandas as pd
@@ -58,6 +60,30 @@ def test_extract_payments_reads_table() -> None:
     assert frame["source_row_no"].tolist() == [1, 2]
     assert frame["payment_id"].tolist() == ["PAY1", "PAY2"]
     engine.dispose()
+
+
+def test_extract_payments_preserves_decimal_values() -> None:
+    # Simulate a database driver that returns Decimal for a fixed-point column.
+    sqlite3.register_converter("PAYMENT_DECIMAL", lambda value: Decimal(value.decode()))
+    engine = create_engine(
+        "sqlite://", connect_args={"detect_types": sqlite3.PARSE_DECLTYPES}
+    )
+    try:
+        with engine.begin() as connection:
+            connection.execute(
+                text(
+                    "CREATE TABLE payments (source_row_no INTEGER, amount PAYMENT_DECIMAL TEXT)"
+                )
+            )
+            connection.execute(
+                text("INSERT INTO payments VALUES (1, '0.10'), (2, '9999999999.99')")
+            )
+        amounts = extract_payments(engine=engine)["amount"].tolist()
+        assert amounts == [Decimal("0.10"), Decimal("9999999999.99")]
+        assert all(isinstance(amount, Decimal) for amount in amounts)
+        assert amounts[0].as_tuple().exponent == -2
+    finally:
+        engine.dispose()
 
 
 def test_extract_payments_rejects_invalid_table_name() -> None:

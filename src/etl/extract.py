@@ -60,7 +60,8 @@ def extract_payments(
 
     active_engine = engine or build_mysql_engine()
     query = f"SELECT * FROM `{name}` ORDER BY source_row_no"
-    frame = pd.read_sql(query, active_engine)
+    # Preserve MySQL DECIMAL values instead of pandas' default float conversion.
+    frame = pd.read_sql(query, active_engine, coerce_float=False)
     if "source_row_no" not in frame.columns:
         frame.insert(0, "source_row_no", range(1, len(frame) + 1))
     return frame
