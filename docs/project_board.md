@@ -12,9 +12,9 @@
 | Cấu trúc `src/etl`, `sql/mysql`, `sql/postgresql`, `docs`, `tests`, `data/raw` | Trí | Done | Commit D1 |
 | 5 dòng mẫu mỗi nguồn | Trí | Done | `data/raw/students_sample.csv`, `payments_sample.sql` |
 | Kickoff notes + interface contract | Trí | Done | `docs/d1_kickoff.md` |
-| Data contract v1 | Đạo | Doing — chờ review | `docs/data_contract.md` |
-| Mapping v1 | Đạo | Doing — chờ review | `docs/mapping.md` |
-| 18 rule DQ v1 | Đạo | Doing — chờ review | `docs/dq_rules.md` |
+| Data contract v1 | Đạo | Done — đã merge | `docs/data_contract.md` |
+| Mapping v1 | Đạo | Done — đã merge | `docs/mapping.md` |
+| 18 rule DQ v1 | Đạo | Done — đã merge | `docs/dq_rules.md` |
 | Schema đích v1 PostgreSQL | Đức Anh | Done | `sql/postgresql/01_schema.sql`, `02_smoke_d1.sql` |
 | Xác nhận 11 quyết định | Cả nhóm | Todo | Chat/Notion |
 
@@ -24,7 +24,7 @@
 |---|---|---|---|
 | Sinh 60 students + 80 payments | Trí | Done | `scripts/generate_data.py`, `data/raw/students.csv`, `payments_seed.sql` |
 | Seed MySQL + extract CSV/MySQL | Trí | Done | `data/raw/payments_seed.sql`, `src/etl/extract.py` |
-| Profile dữ liệu + test matrix | Đạo | Doing — chờ review | `docs/data_profile.md`, `docs/test_matrix.md` |
+| Profile dữ liệu + test matrix | Đạo | Done — đã merge | `docs/data_profile.md`, `docs/test_matrix.md` |
 | Verify schema PostgreSQL | Đức Anh | Done | `sql/postgresql/03_verify.sql` đã merge |
 
 ## D3 — Transform, Load & E2E skeleton
@@ -50,7 +50,9 @@
 
 Run 1 đã thực hiện sớm ngày 02/12: 140 nguồn, 105 hợp lệ/đã chèn, 35 reject; 0 khóa trùng và 0 orphan. Xem `reports/d5_run1_evidence.md`. Cần nhóm soát lý do reject.
 
-Run 2 đã thực hiện sớm ngày 03/12 trên cùng target: 0 insert, 0 update, 105 unchanged, 35 reject và checksum không đổi. Xem `reports/d6_run2_evidence.md`; nhóm vẫn cần soát reject, kiểm thử và hoàn thiện báo cáo/slide.
+Run 2 đã thực hiện sớm ngày 03/12 trên cùng target: 0 insert, 0 update, 105 unchanged, 35 reject và checksum không đổi. Xem `reports/d6_run2_evidence.md`; nhóm vẫn cần kiểm thử và hoàn thiện báo cáo/slide.
+
+Đạo đã soát reject từng dòng trên target dựng lại độc lập (03/12): 35 reject mỗi run, đúng lý do, không reject oan, log không nhân đôi, checksum trùng Run 1/Run 2 của Trí. Xem `reports/dq_report.md`.
 
 Track C đã kiểm chứng riêng upsert và rollback trên PostgreSQL 18.3. Truy vấn `sql/postgresql/checks/verify_run_pair.sql` đối chiếu hai run ID và danh sách reject theo từng dòng nguồn, hiện chờ review.
 
