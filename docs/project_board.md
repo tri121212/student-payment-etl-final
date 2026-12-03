@@ -48,6 +48,8 @@
 - 04/12 (D6): kiểm thử, chạy Run 2 trên cùng target, so checksum và hoàn thiện báo cáo.
 - 05/12 (D7): diễn tập, kiểm tra bộ nộp và bàn giao trước 17:00.
 
+Run 1 đã thực hiện sớm ngày 02/12: 140 nguồn, 105 hợp lệ/đã chèn, 35 reject; 0 khóa trùng và 0 orphan. Xem `reports/d5_run1_evidence.md`. Cần nhóm soát lý do reject và chạy Run 2 trên cùng target.
+
 ## Quy ước cập nhật
 
 - `Todo` → `Doing` → `Done` hoặc `Blocked`.
