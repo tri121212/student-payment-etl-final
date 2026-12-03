@@ -1,0 +1,56 @@
+BEGIN
+SET
+ target_table | row_count |                         business_sha256
+--------------+-----------+------------------------------------------------------------------
+ dim_student  |        45 | c8c84c29f566bcc7992cac39ea050ddc0f23797a3fd71ac8f509f7484e5605d9
+ fact_payment |        60 | 66ae2f032d18b953a8599078464431c143beecb4bc5d7ff3777b8ca035ba4406
+(2 rows)
+
+ duplicate_student_keys | duplicate_payment_keys | orphan_payments
+------------------------+------------------------+-----------------
+                      0 |                      0 |               0
+(1 row)
+
+                run_id                |          started_at           |          finished_at          | status  | extracted_count | valid_count | rejected_count | inserted_count | updated_count | unchanged_count
+--------------------------------------+-------------------------------+-------------------------------+---------+-----------------+-------------+----------------+----------------+---------------+-----------------
+ 762fb28b-2a8d-4ebc-864b-50f09b823796 | 2026-12-03 02:44:21.878826+00 | 2026-12-03 02:44:21.955934+00 | SUCCESS |             140 |         105 |             35 |              0 |             0 |             105
+ 95966540-c259-4ede-b70b-2853dcda202c | 2026-12-02 13:33:47.601075+00 | 2026-12-02 13:33:47.651879+00 | SUCCESS |             140 |         105 |             35 |            105 |             0 |               0
+(2 rows)
+
+                run_id                | status  | staged_students | staged_payments | rejected_students | rejected_payments | extracted_count_matches | rejected_count_matches
+--------------------------------------+---------+-----------------+-----------------+-------------------+-------------------+-------------------------+------------------------
+ 762fb28b-2a8d-4ebc-864b-50f09b823796 | SUCCESS |              60 |              80 |                15 |                20 | t                       | t
+ 95966540-c259-4ede-b70b-2853dcda202c | SUCCESS |              60 |              80 |                15 |                20 | t                       | t
+(2 rows)
+
+                run_id                | source_name |  rule_code   | severity | rejected_rows
+--------------------------------------+-------------+--------------+----------+---------------
+ 762fb28b-2a8d-4ebc-864b-50f09b823796 | payments    | DQ_AMOUNT_02 | ERROR    |             3
+ 762fb28b-2a8d-4ebc-864b-50f09b823796 | payments    | DQ_DUP_01    | ERROR    |             6
+ 762fb28b-2a8d-4ebc-864b-50f09b823796 | payments    | DQ_FK_01     | ERROR    |             4
+ 762fb28b-2a8d-4ebc-864b-50f09b823796 | payments    | DQ_PAIDAT_01 | ERROR    |             2
+ 762fb28b-2a8d-4ebc-864b-50f09b823796 | payments    | DQ_PAIDAT_02 | ERROR    |             2
+ 762fb28b-2a8d-4ebc-864b-50f09b823796 | payments    | DQ_PAYID_01  | ERROR    |             1
+ 762fb28b-2a8d-4ebc-864b-50f09b823796 | payments    | DQ_STATUS_01 | ERROR    |             2
+ 762fb28b-2a8d-4ebc-864b-50f09b823796 | students    | DQ_DOB_01    | ERROR    |             2
+ 762fb28b-2a8d-4ebc-864b-50f09b823796 | students    | DQ_DUP_01    | ERROR    |             5
+ 762fb28b-2a8d-4ebc-864b-50f09b823796 | students    | DQ_DUP_02    | ERROR    |             3
+ 762fb28b-2a8d-4ebc-864b-50f09b823796 | students    | DQ_EMAIL_01  | ERROR    |             1
+ 762fb28b-2a8d-4ebc-864b-50f09b823796 | students    | DQ_NAME_01   | ERROR    |             1
+ 762fb28b-2a8d-4ebc-864b-50f09b823796 | students    | DQ_SID_01    | ERROR    |             3
+ 95966540-c259-4ede-b70b-2853dcda202c | payments    | DQ_AMOUNT_02 | ERROR    |             3
+ 95966540-c259-4ede-b70b-2853dcda202c | payments    | DQ_DUP_01    | ERROR    |             6
+ 95966540-c259-4ede-b70b-2853dcda202c | payments    | DQ_FK_01     | ERROR    |             4
+ 95966540-c259-4ede-b70b-2853dcda202c | payments    | DQ_PAIDAT_01 | ERROR    |             2
+ 95966540-c259-4ede-b70b-2853dcda202c | payments    | DQ_PAIDAT_02 | ERROR    |             2
+ 95966540-c259-4ede-b70b-2853dcda202c | payments    | DQ_PAYID_01  | ERROR    |             1
+ 95966540-c259-4ede-b70b-2853dcda202c | payments    | DQ_STATUS_01 | ERROR    |             2
+ 95966540-c259-4ede-b70b-2853dcda202c | students    | DQ_DOB_01    | ERROR    |             2
+ 95966540-c259-4ede-b70b-2853dcda202c | students    | DQ_DUP_01    | ERROR    |             5
+ 95966540-c259-4ede-b70b-2853dcda202c | students    | DQ_DUP_02    | ERROR    |             3
+ 95966540-c259-4ede-b70b-2853dcda202c | students    | DQ_EMAIL_01  | ERROR    |             1
+ 95966540-c259-4ede-b70b-2853dcda202c | students    | DQ_NAME_01   | ERROR    |             1
+ 95966540-c259-4ede-b70b-2853dcda202c | students    | DQ_SID_01    | ERROR    |             3
+(26 rows)
+
+COMMIT
