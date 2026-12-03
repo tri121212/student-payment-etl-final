@@ -52,6 +52,8 @@ Run 1 đã thực hiện sớm ngày 02/12: 140 nguồn, 105 hợp lệ/đã ch�
 
 Run 2 đã thực hiện sớm ngày 03/12 trên cùng target: 0 insert, 0 update, 105 unchanged, 35 reject và checksum không đổi. Xem `reports/d6_run2_evidence.md`; nhóm vẫn cần soát reject, kiểm thử và hoàn thiện báo cáo/slide.
 
+Track C đã kiểm chứng riêng upsert và rollback trên PostgreSQL 18.3. Truy vấn `sql/postgresql/checks/verify_run_pair.sql` đối chiếu hai run ID và danh sách reject theo từng dòng nguồn, hiện chờ review.
+
 ## Quy ước cập nhật
 
 - `Todo` → `Doing` → `Done` hoặc `Blocked`.

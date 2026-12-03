@@ -4,7 +4,7 @@
 > **Repo:** https://github.com/tri121212/student-payment-etl-final
 > **Nhánh chính:** `main`
 > **Commit bàn giao:** `1ae77c5`
-> **Trạng thái:** D1 + D2 đã xong và Load D3 đã merge. Load D4 có upsert và nhật ký reject, chờ review. Cần ghép Transform và CLI để chạy E2E.
+> **Trạng thái:** Pipeline đã tích hợp. Bằng chứng Run 1 và Run 2 của nhóm có trong `reports/`. D6 bổ sung kiểm tra cặp run ID trong `sql/postgresql/checks/verify_run_pair.sql`.
 > **Đọc file này trước khi sửa code.** Nếu tài liệu và code khác nhau, ưu tiên code thực tế và cập nhật lại file này.
 
 ---

@@ -59,6 +59,15 @@ Lưu kết quả sau từng lần chạy để so sánh. SHA-256 phản ánh cá
 
 Đối với Run 1, tìm đúng `run_id` trong bảng đối soát. Kiểm tra staging **60 sinh viên + 80 thanh toán** và reject **15 + 20**. Hai cột `extracted_count_matches` và `rejected_count_matches` phải là `t` để xác nhận số dòng đã ghi khớp nhật ký. Bảng cuối thống kê reject theo nguồn, mã lỗi và mức độ. Lưu đầu ra đầy đủ của Run 1 để so với Run 2 trên cùng target.
 
+Sau Run 2, có thể đối chiếu hai lượt theo UUID trên target đã chạy cả hai:
+
+```bash
+psql -v ON_ERROR_STOP=1 -v run_1_id="$RUN_1_ID" -v run_2_id="$RUN_2_ID" \
+  -f sql/postgresql/checks/verify_run_pair.sql
+```
+
+`run_pair_matches = t` xác nhận hai lượt thành công theo đúng thứ tự, Run 2 giữ nguyên các dòng hợp lệ và kết quả reject trùng nhau theo nguồn, số dòng, mã lỗi và mức độ. Dùng kết quả `03_verify.sql` đã lưu sau từng lượt để kiểm tra riêng checksum của hai bảng đích.
+
 Nạp mẫu MySQL:
 
 ```bash
