@@ -91,7 +91,7 @@ Trùng xung đột: SV000006, SV000008 lấy bản "(conflict)" vì `cap_nhat` m
 
 ## 4. Ghi chú cho nhóm
 
-- `raw_payload` của thanh toán lưu `amount` dạng số JSON (ví dụ `650000.0`) vì pandas đọc `DECIMAL` MySQL thành float ở Extract. Giá trị nạp vào `fact_payment` vẫn đúng (checksum khớp, Transform đổi sang `Decimal`), nhưng nếu muốn payload giữ nguyên chuỗi `650000.00` thì cần Trí xem lại `extract_payments`. Không chặn nộp.
+- Lúc soát, `raw_payload` của thanh toán lưu `amount` dạng số JSON (ví dụ `650000.0`) vì Extract đọc `DECIMAL` MySQL thành float. Giá trị trong `fact_payment` vẫn đúng (checksum khớp). **Đã sửa:** Trí giữ `Decimal` ở Extract (PR #13, `coerce_float=False`).
 - 5 quy tắc trong `dq_rules.md` §6 vẫn ở trạng thái *Đề xuất* — cần nhóm xác nhận để ghi vào báo cáo.
 
 ## 5. Kết luận

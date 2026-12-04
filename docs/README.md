@@ -10,5 +10,9 @@
 | `schema.md` | Đức Anh | Giải thích DDL, khóa, chính sách cập nhật |
 | `data_profile.md` | Đạo | Profile bộ dữ liệu D2, đối chiếu blueprint |
 | `test_matrix.md` | Đạo | 18 case test Transform/DQ và test tương ứng |
+| `data_dictionary.md` | Đạo | Từ điển cột các bảng đích |
+| `qa_sheet.md` | Đạo | 12 câu Q&A chuẩn bị bảo vệ |
+| `report/dao_ly_thuyet_dq.md` | Đạo | Phần báo cáo: lý thuyết ETL, làm sạch, mapping, dedup, DQ, phụ lục |
+| `report/slide_9_10.md` | Đạo | Nội dung slide 9–10 (DQ, scorecard) |
 
 > `schema.md` chưa có — Đức Anh tạo.
