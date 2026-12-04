@@ -4,7 +4,7 @@
 > **Repo:** https://github.com/tri121212/student-payment-etl-final
 > **Nhánh chính:** `main`
 > **Commit bàn giao:** `1ae77c5`
-> **Trạng thái:** Pipeline đã tích hợp. Bằng chứng Run 1 và Run 2 của nhóm có trong `reports/`. D6 bổ sung kiểm tra cặp run ID trong `sql/postgresql/checks/verify_run_pair.sql`.
+> **Trạng thái:** Pipeline đã tích hợp. Bằng chứng Run 1 và Run 2 của nhóm có trong `reports/`. Track C đã kiểm chứng sao lưu và khôi phục bộ demo. Xem `docs/d7_backup.md`.
 > **Đọc file này trước khi sửa code.** Nếu tài liệu và code khác nhau, ưu tiên code thực tế và cập nhật lại file này.
 
 ---
@@ -439,11 +439,12 @@ Yêu cầu:
 
 ### 9.4. D6–D7 — Việc cụ thể
 
-- [ ] Test upsert 1 sinh viên + 1 payment
-- [ ] Chạy run 2 trên target cũ, **không reset DB**
-- [ ] `inserted = 0`, `updated = 0`, `unchanged = 105`
-- [ ] Checksum/SHA-256 không đổi
-- [ ] Lưu bằng chứng trước/sau
+- [x] Test upsert 1 sinh viên + 1 payment
+- [x] Chạy run 2 trên target cũ, **không reset DB**
+- [x] `inserted = 0`, `updated = 0`, `unchanged = 105`
+- [x] Checksum/SHA-256 không đổi
+- [x] Lưu bằng chứng trước/sau
+- [x] Sao lưu và kiểm tra khôi phục bộ demo dựng lại cục bộ
 
 ### 9.5. D8–D10 — Việc cụ thể
 

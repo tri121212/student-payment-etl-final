@@ -56,6 +56,8 @@ Run 2 đã thực hiện sớm ngày 03/12 trên cùng target: 0 insert, 0 updat
 
 Track C đã kiểm chứng riêng upsert và rollback trên PostgreSQL 18.3. Truy vấn `sql/postgresql/checks/verify_run_pair.sql` đối chiếu hai run ID và danh sách reject theo từng dòng nguồn, hiện chờ review.
 
+Track C đã đối chiếu bằng chứng của nhóm và thử sao lưu, khôi phục bộ demo dựng lại trên PostgreSQL 18.3. Hướng dẫn D7 chờ review. Bản dump và log kiểm chứng lưu cục bộ. [Hướng dẫn sao lưu và khôi phục](d7_backup.md)
+
 ## Quy ước cập nhật
 
 - `Todo` → `Doing` → `Done` hoặc `Blocked`.
