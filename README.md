@@ -2,7 +2,7 @@
 
 ETL pipeline tích hợp **hồ sơ sinh viên (CSV)** và **thanh toán (MySQL)** thành một **PostgreSQL target** tổng hợp, có kiểm tra chất lượng và chạy lại an toàn.
 
-> **Trạng thái:** Load D4 có upsert và nhật ký lỗi. Còn ghép Transform và CLI.
+> **Trạng thái:** Pipeline đã tích hợp; hai lượt chạy có đối soát. Bản sửa giữ Decimal đã được kiểm thử end-to-end trên database riêng; xem `reports/d6_post_decimal_verification.md`.
 > **Nhóm:** Trí · Đạo · Đức Anh
 > **Mục tiêu:** đồ án Nhập môn Tích hợp Hệ thống + portfolio cạnh tranh học bổng.
 
@@ -120,7 +120,7 @@ Hoặc dùng `make psql` để mở psql trong container đích.
 - [x] 5 dòng mẫu mỗi nguồn để smoke test
 - [x] Kickoff notes + interface contract + project board mirror
 - [x] Target schema v1 — Đức Anh, `sql/postgresql/01_schema.sql`
-- [ ] Data contract v1 — Đạo
+- [x] Data contract v1 — Đạo (đã có trong repo; các quy tắc đề xuất vẫn cần nhóm xác nhận)
 - [ ] Xác nhận 3 người trong chat
 
 Chi tiết: [`docs/d1_kickoff.md`](docs/d1_kickoff.md)
@@ -132,7 +132,7 @@ Bằng chứng chạy D1: [`reports/d1_evidence.md`](reports/d1_evidence.md)
 - [x] Seed MySQL nguồn, kiểm tra 80 dòng và 6 nhóm trùng
 - [x] `src/etl/extract.py` đọc CSV + MySQL, giữ `source_row_no`
 - [x] Test extract cơ bản
-- [ ] Data profile + test matrix — Đạo
+- [x] Data profile + test matrix — Đạo
 - [x] Đối soát schema đích — Đức Anh, `sql/postgresql/03_verify.sql`
 
 Bằng chứng D2: [`reports/d2_ingestion_evidence.md`](reports/d2_ingestion_evidence.md)
