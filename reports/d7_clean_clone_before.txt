@@ -1,0 +1,41 @@
+BEGIN
+SET
+ target_table | row_count |                         business_sha256
+--------------+-----------+------------------------------------------------------------------
+ dim_student  |        45 | c8c84c29f566bcc7992cac39ea050ddc0f23797a3fd71ac8f509f7484e5605d9
+ fact_payment |        60 | 66ae2f032d18b953a8599078464431c143beecb4bc5d7ff3777b8ca035ba4406
+(2 rows)
+
+ duplicate_student_keys | duplicate_payment_keys | orphan_payments
+------------------------+------------------------+-----------------
+                      0 |                      0 |               0
+(1 row)
+
+                run_id                |          started_at           |          finished_at          | status  | extracted_count | valid_count | rejected_count | inserted_count | updated_count | unchanged_count
+--------------------------------------+-------------------------------+-------------------------------+---------+-----------------+-------------+----------------+----------------+---------------+-----------------
+ ff7f7bdc-31e9-4373-89d5-2e3fc22042f5 | 2026-12-05 03:30:58.605872+00 | 2026-12-05 03:30:58.660404+00 | SUCCESS |             140 |         105 |             35 |            105 |             0 |               0
+(1 row)
+
+                run_id                | status  | staged_students | staged_payments | rejected_students | rejected_payments | extracted_count_matches | rejected_count_matches
+--------------------------------------+---------+-----------------+-----------------+-------------------+-------------------+-------------------------+------------------------
+ ff7f7bdc-31e9-4373-89d5-2e3fc22042f5 | SUCCESS |              60 |              80 |                15 |                20 | t                       | t
+(1 row)
+
+                run_id                | source_name |  rule_code   | severity | rejected_rows
+--------------------------------------+-------------+--------------+----------+---------------
+ ff7f7bdc-31e9-4373-89d5-2e3fc22042f5 | payments    | DQ_AMOUNT_02 | ERROR    |             3
+ ff7f7bdc-31e9-4373-89d5-2e3fc22042f5 | payments    | DQ_DUP_01    | ERROR    |             6
+ ff7f7bdc-31e9-4373-89d5-2e3fc22042f5 | payments    | DQ_FK_01     | ERROR    |             4
+ ff7f7bdc-31e9-4373-89d5-2e3fc22042f5 | payments    | DQ_PAIDAT_01 | ERROR    |             2
+ ff7f7bdc-31e9-4373-89d5-2e3fc22042f5 | payments    | DQ_PAIDAT_02 | ERROR    |             2
+ ff7f7bdc-31e9-4373-89d5-2e3fc22042f5 | payments    | DQ_PAYID_01  | ERROR    |             1
+ ff7f7bdc-31e9-4373-89d5-2e3fc22042f5 | payments    | DQ_STATUS_01 | ERROR    |             2
+ ff7f7bdc-31e9-4373-89d5-2e3fc22042f5 | students    | DQ_DOB_01    | ERROR    |             2
+ ff7f7bdc-31e9-4373-89d5-2e3fc22042f5 | students    | DQ_DUP_01    | ERROR    |             5
+ ff7f7bdc-31e9-4373-89d5-2e3fc22042f5 | students    | DQ_DUP_02    | ERROR    |             3
+ ff7f7bdc-31e9-4373-89d5-2e3fc22042f5 | students    | DQ_EMAIL_01  | ERROR    |             1
+ ff7f7bdc-31e9-4373-89d5-2e3fc22042f5 | students    | DQ_NAME_01   | ERROR    |             1
+ ff7f7bdc-31e9-4373-89d5-2e3fc22042f5 | students    | DQ_SID_01    | ERROR    |             3
+(13 rows)
+
+COMMIT
